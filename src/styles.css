@@ -1,0 +1,220 @@
+@import "tailwindcss" source("../");
+@import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Scheherazade+New:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --gold: #d4af37;
+  --gold-light: #e8c84a;
+  --gold-dark: #b8941f;
+  --navy: #0a1628;
+  --navy-mid: #0f1f3d;
+  --navy-light: #162444;
+  --navy-card: #1a2d52;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background-color: var(--navy);
+  color: #e8e8e8;
+}
+
+.font-arabic {
+  font-family: 'Amiri', 'Scheherazade New', serif;
+}
+
+.font-scheherazade {
+  font-family: 'Scheherazade New', 'Amiri', serif;
+}
+
+/* Islamic geometric pattern SVG background */
+.geometric-bg {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23d4af3718' stroke-width='0.5'%3E%3Cpolygon points='40,4 52,14 52,30 40,40 28,30 28,14'/%3E%3Cpolygon points='40,40 52,50 52,66 40,76 28,66 28,50'/%3E%3Cpolygon points='4,22 16,12 28,22 28,38 16,48 4,38'/%3E%3Cpolygon points='52,22 64,12 76,22 76,38 64,48 52,38'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Star/geometric overlay */
+.star-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cg fill='%23d4af3710'%3E%3Cpolygon points='30,2 34,20 52,20 38,32 43,50 30,40 17,50 22,32 8,20 26,20'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.gold-text {
+  color: var(--gold);
+}
+
+.gold-border {
+  border-color: var(--gold);
+}
+
+.gold-bg {
+  background-color: var(--gold);
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Arabic text RTL */
+.arabic-text {
+  direction: rtl;
+  font-family: 'Scheherazade New', 'Amiri', serif;
+  text-align: right;
+}
+
+/* Decorative divider */
+.islamic-divider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.islamic-divider::before,
+.islamic-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+}
+
+/* Card hover animation */
+.program-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.program-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(212, 175, 55, 0.15);
+  border-color: var(--gold);
+}
+
+/* Animate on scroll utility */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.8s ease forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 1s ease forwards;
+}
+
+.gold-shimmer {
+  background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold), var(--gold-dark), var(--gold));
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 4s linear infinite;
+}
+
+/* Quran verse card */
+.ayat-card {
+  background: linear-gradient(135deg, var(--navy-card) 0%, var(--navy-mid) 100%);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 1rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.ayat-card::before {
+  content: '﷽';
+  position: absolute;
+  top: -20px;
+  right: -10px;
+  font-family: 'Scheherazade New', serif;
+  font-size: 8rem;
+  color: rgba(212, 175, 55, 0.05);
+  pointer-events: none;
+}
+
+/* Header backdrop */
+.header-backdrop {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Mobile menu */
+.mobile-menu {
+  transition: max-height 0.3s ease, opacity 0.3s ease;
+}
+
+/* Form input styling */
+.form-input {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 0.5rem;
+  color: #e8e8e8;
+  padding: 0.75rem 1rem;
+  width: 100%;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  font-family: 'Inter', sans-serif;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
+}
+
+.form-input::placeholder {
+  color: rgba(232, 232, 232, 0.4);
+}
+
+/* Gold button */
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+  color: var(--navy);
+  font-weight: 700;
+  padding: 0.875rem 2.5rem;
+  border-radius: 0.5rem;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.2s;
+  font-family: 'Inter', sans-serif;
+  font-size: 1rem;
+}
+
+.btn-gold:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+/* Scholar card */
+.scholar-card {
+  transition: transform 0.3s ease;
+}
+
+.scholar-card:hover {
+  transform: translateY(-4px);
+}
+
+/* Decorative ornament */
+.ornament {
+  display: inline-block;
+  color: var(--gold);
+  font-family: 'Scheherazade New', serif;
+  font-size: 1.5rem;
+}
